@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Monkey Nation Market 🐒 - Buy Everything</title>
+<style>
+*{box-sizing:border-box} body{margin:0;font-family:Arial;background:#f2f2f2}
+.top{background:#111;color:white;padding:12px 15px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:10}
+.top b{font-size:18px} .top a{background:#25D366;color:white;padding:7px 12px;border-radius:20px;text-decoration:none;font-size:13px;font-weight:bold}
+.hero{background:linear-gradient(135deg,#ff0055,#ffaa00);color:white;padding:30px 15px;text-align:center}
+.hero h1{margin:0;font-size:30px} .hero p{margin:8px 0} .search{width:100%;padding:12px;border-radius:25px;border:none;margin-top:12px;font-size:15px}
+.cats{display:flex;gap:8px;overflow-x:auto;padding:12px;background:white}
+.cats button{white-space:nowrap;padding:8px 16px;border-radius:20px;border:1px solid #ddd;background:#fff;font-weight:bold;cursor:pointer}
+.cats button.active{background:#111;color:white}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:12px}
+.card{background:white;border-radius:12px;overflow:hidden;box-shadow:0 2px 8px rgba(0,0,0,.1)}
+.card img{width:100%;height:140px;object-fit:cover}
+.card .info{padding:10px}
+.card h3{margin:0;font-size:14px} .card p{margin:4px 0;color:#666;font-size:12px}
+.price{color:#ff0055;font-weight:bold;font-size:16px}
+.old{color:#999;text-decoration:line-through;font-size:12px}
+.buy{display:block;background:#25D366;color:white;text-align:center;padding:9px;border-radius:8px;text-decoration:none;font-weight:bold;margin-top:8px;font-size:13px}
+.callbar{background:#111;color:white;text-align:center;padding:15px;font-size:13px}
+.callbar a{color:#ffaa00;text-decoration:none;font-weight:bold}
+</style>
+</head>
+<body>
+
+<div class="top"><b>🐒 MONKEY NATION MARKET</b><a href="https://wa.me/256780151065">WhatsApp 💬</a></div>
+
+<div class="hero">
+<h1>🐒 Monkey Nation Market</h1>
+<p>Everything You Need - Cheap Price, Fast Delivery in Kampala!</p>
+<input class="search" id="search" placeholder="🔍 Search phone, fridge, sofa, PS5..." onkeyup="filter()">
+</div>
+
+<div class="cats">
+<button class="active" onclick="show('all',this)">All</button>
+<button onclick="show('phone',this)">📱 Phones</button>
+<button onclick="show('furniture',this)">🛋️ Furniture</button>
+<button onclick="show('tv',this)">📺 TVs</button>
+<button onclick="show('fridge',this)">🧊 Fridge</button>
+<button onclick="show('ps',this)">🎮 PS</button>
+<button onclick="show('mattress',this)">🛏️ Mattress</button>
+</div>
+
+<div class="grid" id="grid">
+
+<!-- PHONES -->
+<div class="card" data-cat="phone" data-name="samsung galaxy a14 phone"><img src="https://images.unsplash.com/photo-1610945415295-d9bbf067e59c?w=500"><div class="info"><h3>Samsung Galaxy A14</h3><p>128GB • 4GB RAM • New</p><div><span class="price">450,000 UGX</span> <span class="old">550,000</span></div><a class="buy" href="https://wa.me/256780151065?text=Hello%20Prince!%20I%20want%20to%20buy%20Samsung%20Galaxy%20A14%20-%20450,000">Order on WhatsApp</a></div></div>
+<div class="card" data-cat="phone" data-name="tecno spark 10 phone"><img src="https://images.unsplash.com/photo-1598327105666-5b89351aff97?w=500"><div class="info"><h3>Tecno Spark 10</h3><p>128GB • 8GB RAM • New</p><div><span class="price">380,000 UGX</span> <span class="old">450,000</span></div><a class="buy" href="https://wa.me/256780151065?text=Hello%20Prince!%20I%20want%20Tecno%20Spark%2010">Order on WhatsApp</a></div></div>
+<div class="card" data-cat="phone" data-name="iphone 11 phone"><img src="https://images.unsplash.com/photo-1592750475338-74b7b21085ab?w=500"><div class="info"><h3>iPhone 11 - UK Used</h3><p>128GB • Clean • Battery 90%+</p><div><span class="price">750,000 UGX</span></div><a class="buy" href="https://wa.me/256780151065?text=Hello%20Prince!%20I%20want%20iPhone%2011">Order on WhatsApp</a></div></div>
+
+<!-- FURNITURE -->
+<div class="card" data-cat="furniture" data-name="sofa chair furniture"><img src="https://images.unsplash.com/photo-1555041469-a586c61ea9bc?w=500"><div class="info"><h3>3-Seater Sofa Set</h3><p>Comfortable • Grey • New</p><div><span class="price">850,000 UGX</span> <span class="old">1,100,000</span></div><a class="buy" href="https://wa.me/256780151065?text=Hello!%20I%20want%203-Seater%20Sofa">Order on WhatsApp</a></div></div>
+<div class="card" data-cat="furniture" data-name="dining table furniture"><img src="https://images.unsplash.com/photo-1533090481720-856c6e3c1fdc?w=500"><div class="info"><h3>Dining Table + 4 Chairs</h3><p>Wood • Strong • New</p><div><span class="price">650,000 UGX</span></div><a class="buy" href="https://wa.me/256780151065?text=Hello!%20I%20want%20Dining%20Table">Order on WhatsApp</a></div></div>
+
+<!-- TVS -->
+<div class="card" data-cat="tv" data-name="smart tv 43 inch"><img src="https://images.unsplash.com/photo-1593359677879-a4bb92f829d1?w=500"><div class="info"><h3>Smart TV 43" Inch</h3><p>4K • Netflix • YouTube</p><div><span class="price">650,000 UGX</span> <span class="old">800,000</span></div><a class="buy" href="https://wa.me/256780151065?text=Hello!%20I%20want%20Smart%20TV%2043">Order on WhatsApp</a></div></div>
+<div class="card" data-cat="tv" data-name="smart tv 32 inch"><img src="https://images.unsplash.com/photo-1593784991095-a205069470b6?w=500"><div class="info"><h3>Smart TV 32" Inch</h3><p>HD • Netflix • New</p><div><span class="price">420,000 UGX</span></div><a class="buy" href="https://wa.me/256780151065?text=Hello!%20I%20want%20Smart%20TV%2032">Order on WhatsApp</a></div></div>
+
+<!-- FRIDGE -->
+<div class="card" data-cat="fridge" data-name="fridge double door"><img src="https://images.unsplash.com/photo-1571175443880-49e1d25b2bc5?w=500"><div class="info"><h3>Double Door Fridge</h3><p>250L • Hisense • New</p><div><span class="price">1,150,000 UGX</span></div><a class="buy" href="https://wa.me/256780151065?text=Hello!%20I%20want%20Double%20Door%20Fridge">Order on WhatsApp</a></div></div>
+<div class="card" data-cat="fridge" data-name="fridge single door"><img src="https://images.unsplash.com/photo-1584568694244-14fbdf83bd30?w=500"><div class="info"><h3>Single Door Fridge</h3><p>120L • Energy Saving</p><div><span class="price">750,000 UGX</span></div><a class="buy" href="https://wa.me/256780151065?text=Hello!%20I%20want%20Single%20Door%20Fridge">Order on WhatsApp</a></div></div>
+
+<!-- PS -->
+<div class="card" data-cat="ps" data-name="ps5 playstation 5"><img src="https://images.unsplash.com/photo-1606813907291-d86efa9b94db?w=500"><div class="info"><h3>PS5 + 2 Pads + Game</h3><p>Disc Version • New • 825GB</p><div><span class="price">2,150,000 UGX</span></div><a class="buy" href="https://wa.me/256780151065?text=Hello!%20I%20want%20PS5">Order on WhatsApp</a></div></div>
+<div class="card" data-cat="ps" data-name="ps4 playstation 4"><img src="https://images.unsplash.com/photo-1486401899868-0e435ed85128?w=500"><div class="info"><h3>PS4 Slim 500GB</h3><p>UK Used • 2 Pads • 5 Games</p><div><span class="price">850,000 UGX</span></div><a class="buy" href="https://wa.me/256780151065?text=Hello!%20I%20want%20PS4">Order on WhatsApp</a></div></div>
+
+<!-- MATTRESS -->
+<div class="card" data-cat="mattress" data-name="mattress 5x6"><img src="https://images.unsplash.com/photo-1631049307264-da0ec9d70304?w=500"><div class="info"><h3>Mattress 5x6 - 8 Inch</h3><p>High Density • Soft • New</p><div><span class="price">550,000 UGX</span></div><a class="buy" href="https://wa.me/256780151065?text=Hello!%20I%20want%20Mattress%205x6">Order on WhatsApp</a></div></div>
+<div class="card" data-cat="mattress" data-name="mattress 4x6"><img src="https://images.unsplash.com/photo-1631049552057-403cdb8f0658?w=500"><div class="info"><h3>Mattress 4x6 - 6 Inch</h3><p>Comfort • New</p><div><span class="price">380,000 UGX</span></div><a class="buy" href="https://wa.me/256780151065?text=Hello!%20I%20want%20Mattress%204x6">Order on WhatsApp</a></div></div>
+
+</div>
+
+<div class="callbar">
+🐒 MONKEY NATION MARKET | By Prince Romantic 👑<br>
+📞 Call: <a href="tel:+256780151065">+256 780 151 065</a> | Delivery in Kampala - Same Day!<br>
+Cash on Delivery • Trusted Seller
+</div>
+
+<script>
+function show(cat,btn){
+document.querySelectorAll('.cats button').forEach(b=>b.classList.remove('active'));
+btn.classList.add('active');
+document.querySelectorAll('.card').forEach(c=>{
+c.style.display = (cat==='all' || c.dataset.cat===cat) ? 'block' : 'none';
+});
+}
+function filter(){
+let q=document.getElementById('search').value.toLowerCase();
+document.querySelectorAll('.card').forEach(c=>{
+c.style.display = c.dataset.name.includes(q) ? 'block' : 'none';
+});
+}
+</script>
+</body>
+</html>
